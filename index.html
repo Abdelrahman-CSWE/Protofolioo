@@ -1,0 +1,3201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abdelrahman Okasha — Elite Mechanical Design Engineer. Advanced Chassis Architecture, FEA Simulation, Premium Engineering Solutions.">
+  <title>Abdelrahman Okasha — Mechanical Design Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Premium Color Palette */
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-primary: #0ea5e9;
+      --accent-secondary: #f59e0b;
+      --accent-tertiary: #8b5cf6;
+      --success: #10b981;
+      --gradient-primary: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      --gradient-secondary: linear-gradient(135deg, #f59e0b, #ef4444);
+      --gradient-tertiary: linear-gradient(135deg, #8b5cf6, #ec4899);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 25px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.15);
+      --shadow-xl: 0 25px 50px rgba(15, 23, 42, 0.25);
+      --border: rgba(15, 23, 42, 0.1);
+      --grid-color: rgba(14, 165, 233, 0.08);
+      --radius: 16px;
+      --max-width: 1400px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      opacity: 1; /* Fixed: was set to 0 in some scripts */
+    }
+
+    /* Animated Blueprint Background */
+    .blueprint-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: 
+        radial-gradient(circle at 25% 25%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(var(--grid-color) 1px, transparent 1px);
+      background-size: 800px 800px, 800px 800px, 40px 40px, 40px 40px;
+      animation: blueprint-move 30s linear infinite;
+    }
+
+    @keyframes blueprint-move {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(40px, 40px) rotate(0.5deg); }
+    }
+
+    /* Enhanced Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s var(--ease);
+      transform: translateY(0);
+    }
+
+    .nav.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      animation: logo-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes logo-glow {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(14, 165, 233, 0.3)); }
+      50% { filter: drop-shadow(0 0 15px rgba(14, 165, 233, 0.6)); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: all 0.3s var(--ease);
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -10px;
+      right: -10px;
+      bottom: 0;
+      background: var(--gradient-primary);
+      border-radius: 8px;
+      opacity: 0;
+      transform: scaleX(0);
+      transition: all 0.3s var(--ease-spring);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      border-radius: 2px;
+      transition: width 0.4s var(--ease-spring);
+    }
+
+    .nav-links a:hover::before {
+      opacity: 0.1;
+      transform: scaleX(1);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section with Advanced Animations */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content {
+      z-index: 3;
+      position: relative;
+    }
+
+    /* Premium Certification Cover - Full Display */
+    .certification-cover {
+      position: absolute;
+      top: -3rem;
+      right: -3rem;
+      width: 75%;
+      height: 130%;
+      background: url('Certifications.jpg') center/contain no-repeat;
+      border-radius: 20px;
+      box-shadow: 
+        0 25px 60px rgba(14, 165, 233, 0.15),
+        0 15px 35px rgba(139, 92, 246, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      z-index: 1;
+      opacity: 0.25;
+      transition: all 0.8s var(--ease-spring);
+      animation: cert-premium-float 12s ease-in-out infinite;
+      transform: rotate(-8deg) perspective(1000px) rotateX(5deg) rotateY(-5deg);
+      transform-style: preserve-3d;
+      backdrop-filter: blur(1px);
+    }
+
+    .certification-cover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(14, 165, 233, 0.15) 0%,
+        rgba(139, 92, 246, 0.1) 50%,
+        rgba(245, 158, 11, 0.05) 100%
+      );
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      mix-blend-mode: overlay;
+    }
+
+    .certification-cover::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(
+        45deg,
+        rgba(14, 165, 233, 0.3),
+        rgba(139, 92, 246, 0.3),
+        rgba(245, 158, 11, 0.3),
+        rgba(14, 165, 233, 0.3)
+      );
+      border-radius: 22px;
+      z-index: -1;
+      animation: cert-border-glow 4s ease-in-out infinite;
+      filter: blur(3px);
+    }
+
+    .hero:hover .certification-cover {
+      opacity: 0.35;
+      transform: rotate(-5deg) perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.03);
+      box-shadow: 
+        0 35px 80px rgba(14, 165, 233, 0.25),
+        0 20px 50px rgba(139, 92, 246, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .hero:hover .certification-cover::before {
+      background: linear-gradient(
+        135deg,
+        rgba(14, 165, 233, 0.08) 0%,
+        rgba(139, 92, 246, 0.05) 50%,
+        rgba(245, 158, 11, 0.03) 100%
+      );
+    }
+
+    @keyframes cert-premium-float {
+      0%, 100% { 
+        transform: rotate(-8deg) perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(0px) translateZ(0px);
+        opacity: 0.25;
+      }
+      25% { 
+        transform: rotate(-6deg) perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-15px) translateZ(10px);
+        opacity: 0.3;
+      }
+      50% { 
+        transform: rotate(-10deg) perspective(1000px) rotateX(7deg) rotateY(-7deg) translateY(-8px) translateZ(5px);
+        opacity: 0.28;
+      }
+      75% { 
+        transform: rotate(-7deg) perspective(1000px) rotateX(4deg) rotateY(-4deg) translateY(-20px) translateZ(15px);
+        opacity: 0.32;
+      }
+    }
+
+    @keyframes cert-border-glow {
+      0%, 100% { 
+        opacity: 0.3;
+        transform: scale(1);
+      }
+      50% { 
+        opacity: 0.6;
+        transform: scale(1.02);
+      }
+    }
+
+    /* Premium Certification Badge with 3D Effects */
+    .certification-badge {
+      position: absolute;
+      top: 2.5rem;
+      right: 2.5rem;
+      background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.95) 0%,
+        rgba(168, 85, 247, 0.95) 50%,
+        rgba(139, 92, 246, 0.95) 100%
+      );
+      color: white;
+      padding: 1.25rem 1.75rem;
+      border-radius: 18px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 
+        0 15px 35px rgba(139, 92, 246, 0.4),
+        0 8px 20px rgba(139, 92, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+      z-index: 4;
+      animation: badge-premium-glow 4s ease-in-out infinite;
+      transform: rotate(8deg) perspective(800px) rotateX(10deg) rotateY(5deg);
+      cursor: pointer;
+      transition: all 0.4s var(--ease-spring);
+      transform-style: preserve-3d;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .certification-badge::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(
+        45deg,
+        rgba(139, 92, 246, 0.6),
+        rgba(168, 85, 247, 0.6),
+        rgba(236, 72, 153, 0.6),
+        rgba(139, 92, 246, 0.6)
+      );
+      border-radius: 20px;
+      z-index: -1;
+      animation: badge-border-pulse 3s ease-in-out infinite;
+      filter: blur(2px);
+    }
+
+    .certification-badge:hover {
+      transform: rotate(0deg) perspective(800px) rotateX(0deg) rotateY(0deg) scale(1.15) translateZ(20px);
+      box-shadow: 
+        0 25px 50px rgba(139, 92, 246, 0.5),
+        0 15px 30px rgba(139, 92, 246, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .certification-badge .cert-title {
+      display: block;
+      font-size: 0.7rem;
+      opacity: 0.95;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .certification-badge .cert-value {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 900;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(45deg, #ffffff, #f0f9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes badge-premium-glow {
+      0%, 100% { 
+        box-shadow: 
+          0 15px 35px rgba(139, 92, 246, 0.4),
+          0 8px 20px rgba(139, 92, 246, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+        filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.4));
+      }
+      50% { 
+        box-shadow: 
+          0 20px 45px rgba(139, 92, 246, 0.6),
+          0 12px 25px rgba(139, 92, 246, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+        filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.6));
+      }
+    }
+
+    @keyframes badge-border-pulse {
+      0%, 100% { 
+        opacity: 0.4;
+        transform: scale(1);
+      }
+      50% { 
+        opacity: 0.8;
+        transform: scale(1.05);
+      }
+    }
+
+    /* Enhanced Text Integration with Certification */
+    .hero-content {
+      z-index: 3;
+      position: relative;
+      backdrop-filter: blur(0.5px);
+    }
+
+    .hero-title .line2 {
+      display: block;
+      background: linear-gradient(
+        135deg,
+        rgba(14, 165, 233, 0.95) 0%,
+        rgba(59, 130, 246, 0.95) 30%,
+        rgba(139, 92, 246, 0.9) 70%,
+        rgba(14, 165, 233, 0.95) 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slide-in-right 1s var(--ease-spring) 0.4s both;
+      text-shadow: 0 4px 8px rgba(14, 165, 233, 0.2);
+      position: relative;
+    }
+
+    .hero-title .line2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(14, 165, 233, 0.6) 20%,
+        rgba(139, 92, 246, 0.6) 80%,
+        transparent 100%
+      );
+      border-radius: 2px;
+      animation: line-glow 2s ease-in-out infinite;
+    }
+
+    @keyframes line-glow {
+      0%, 100% { 
+        opacity: 0.6;
+        transform: scaleX(1);
+      }
+      50% { 
+        opacity: 1;
+        transform: scaleX(1.05);
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: var(--gradient-primary);
+      color: white;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+      animation: badge-float 4s ease-in-out infinite;
+      box-shadow: var(--shadow-md);
+    }
+
+    @keyframes badge-float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-5px) rotate(0.5deg); }
+      75% { transform: translateY(-2px) rotate(-0.5deg); }
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .hero-title .line1 {
+      display: block;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-bottom: 0.5rem;
+      animation: slide-in-left 1s var(--ease-spring) 0.2s both;
+    }
+
+    .hero-title .line2 {
+      display: block;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slide-in-right 1s var(--ease-spring) 0.4s both;
+    }
+
+    .hero-title .char {
+      display: inline-block;
+      animation: char-bounce 0.6s var(--ease-spring) both;
+    }
+
+    @keyframes slide-in-left {
+      from { transform: translateX(-100px) rotateY(-30deg); opacity: 0; }
+      to { transform: translateX(0) rotateY(0deg); opacity: 1; }
+    }
+
+    @keyframes slide-in-right {
+      from { transform: translateX(100px) rotateY(30deg); opacity: 0; }
+      to { transform: translateX(0) rotateY(0deg); opacity: 1; }
+    }
+
+    @keyframes char-bounce {
+      from { transform: translateY(50px) rotateX(90deg); opacity: 0; }
+      to { transform: translateY(0) rotateX(0deg); opacity: 1; }
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      animation: fade-in-up 1s var(--ease) 0.8s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.5rem;
+      animation: fade-in-up 1s var(--ease) 1s both;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.4s var(--ease-spring);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px) rotateX(10deg);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      color: var(--text-primary);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-4px) rotateX(10deg);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Hero Visual with 3D Elements */
+    .hero-visual {
+      position: relative;
+      height: 600px;
+      animation: fade-in-up 1s var(--ease) 1.2s both;
+    }
+
+    .floating-element {
+      position: absolute;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.4s var(--ease-spring);
+      cursor: pointer;
+    }
+
+    .floating-element:hover {
+      transform: translateY(-10px) rotateX(15deg) rotateY(5deg);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .floating-element:nth-child(1) {
+      top: 10%;
+      left: 10%;
+      background: var(--gradient-primary);
+      color: white;
+      animation: float-1 6s ease-in-out infinite;
+    }
+
+    .floating-element:nth-child(2) {
+      top: 50%;
+      right: 10%;
+      background: var(--gradient-secondary);
+      color: white;
+      animation: float-2 6s ease-in-out infinite 2s;
+    }
+
+    .floating-element:nth-child(3) {
+      bottom: 10%;
+      left: 30%;
+      background: var(--gradient-tertiary);
+      color: white;
+      animation: float-3 6s ease-in-out infinite 4s;
+    }
+
+    @keyframes float-1 {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-20px) rotate(2deg); }
+      66% { transform: translateY(-10px) rotate(-1deg); }
+    }
+
+    @keyframes float-2 {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-15px) rotate(-2deg); }
+      66% { transform: translateY(-25px) rotate(1deg); }
+    }
+
+    @keyframes float-3 {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-10px) rotate(1deg); }
+      66% { transform: translateY(-20px) rotate(-2deg); }
+    }
+
+    .element-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .element-value {
+      font-size: 1.75rem;
+      font-weight: 900;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Section Animations */
+    .section {
+      padding: 6rem 2rem;
+      position: relative;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      background: var(--gradient-secondary);
+      color: white;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      animation: badge-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badge-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 4px;
+      background: var(--gradient-primary);
+      border-radius: 2px;
+      animation: line-expand 1s var(--ease-spring) forwards;
+    }
+
+    @keyframes line-expand {
+      to { width: 100px; }
+    }
+
+    .section-description {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Enhanced Portfolio Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .portfolio-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.5s var(--ease-spring);
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .portfolio-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient-primary);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .portfolio-card:hover::before {
+      opacity: 0.05;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-15px) rotateX(10deg) rotateY(5deg);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--accent-primary);
+    }
+
+    .portfolio-image {
+      height: 250px;
+      background: var(--gradient-primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portfolio-image::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(var(--grid-color) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .portfolio-card:hover .portfolio-image::after {
+      opacity: 1;
+    }
+
+    .portfolio-content {
+      padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .portfolio-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .portfolio-description {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .portfolio-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 0.375rem 0.875rem;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      transition: all 0.3s var(--ease);
+    }
+
+    .tag:hover {
+      background: var(--accent-primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Engineering Portfolio Grid Styles */
+    .engineering-portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .portfolio-project {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.5s var(--ease-spring);
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+
+    .portfolio-project::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient-primary);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .portfolio-project:hover::before {
+      opacity: 0.05;
+    }
+
+    .portfolio-project:hover {
+      transform: translateY(-15px) rotateX(10deg) rotateY(5deg) scale(1.02);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--accent-primary);
+    }
+
+    .project-image-container {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+    }
+
+    .project-main-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+      filter: brightness(0.9) contrast(1.1);
+    }
+
+    .portfolio-project:hover .project-main-image {
+      transform: scale(1.1);
+      filter: brightness(1) contrast(1.2);
+    }
+
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(14, 165, 233, 0.9) 0%,
+        rgba(139, 92, 246, 0.8) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.4s var(--ease);
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .portfolio-project:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: icon-bounce 0.6s var(--ease-spring) 0.2s both;
+    }
+
+    .project-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 0.5rem;
+      font-family: 'Orbitron', sans-serif;
+      animation: title-slide 0.6s var(--ease-spring) 0.4s both;
+    }
+
+    .project-subtitle {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.5rem;
+      animation: subtitle-fade 0.6s var(--ease) 0.6s both;
+    }
+
+    .project-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      animation: badge-appear 0.6s var(--ease-spring) 0.8s both;
+    }
+
+    @keyframes icon-bounce {
+      from { transform: translateY(30px) scale(0.5); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes title-slide {
+      from { transform: translateX(-30px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes subtitle-fade {
+      from { opacity: 0; }
+      to { opacity: 0.9; }
+    }
+
+    @keyframes badge-appear {
+      from { transform: translateY(20px) scale(0.8); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Gallery Modal Styles */
+    .gallery-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 10000;
+      backdrop-filter: blur(10px);
+    }
+
+    .gallery-modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: modal-fade-in 0.3s ease;
+    }
+
+    @keyframes modal-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .gallery-modal-content {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      max-width: 90vw;
+      max-height: 90vh;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      animation: modal-scale-in 0.4s var(--ease-spring);
+    }
+
+    @keyframes modal-scale-in {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    .gallery-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .gallery-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: all 0.3s var(--ease);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .gallery-main {
+      position: relative;
+      padding: 2rem;
+    }
+
+    .gallery-main-image {
+      position: relative;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-main-image img {
+      max-width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-spring);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .gallery-nav:hover {
+      background: white;
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gallery-prev {
+      left: -25px;
+    }
+
+    .gallery-next {
+      right: -25px;
+    }
+
+    .gallery-counter {
+      text-align: center;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .gallery-thumbnails {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-height: 120px;
+      overflow-y: auto;
+      padding: 0 1rem;
+    }
+
+    .gallery-thumbnail {
+      width: 80px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      border: 2px solid transparent;
+    }
+
+    .gallery-thumbnail:hover {
+      transform: scale(1.1);
+      border-color: var(--accent-primary);
+    }
+
+    .gallery-thumbnail.active {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+    }
+
+    /* Responsive Portfolio */
+    @media (max-width: 768px) {
+      .engineering-portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .project-image-container {
+        height: 220px;
+      }
+
+      .project-overlay {
+        padding: 1.5rem;
+      }
+
+      .project-icon {
+        font-size: 2.5rem;
+      }
+
+      .project-title {
+        font-size: 1.25rem;
+      }
+
+      .gallery-modal-content {
+        max-width: 95vw;
+        max-height: 95vh;
+      }
+
+      .gallery-header {
+        padding: 1rem 1.5rem;
+      }
+
+      .gallery-main {
+        padding: 1rem;
+      }
+
+      .gallery-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+      }
+
+      .gallery-prev {
+        left: -20px;
+      }
+
+      .gallery-next {
+        right: -20px;
+      }
+    }
+
+    /* Enhanced Videos Section - Full Cover Style */
+    .videos-showcase {
+      position: relative;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.03), rgba(139, 92, 246, 0.03));
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      overflow: hidden;
+    }
+
+    .videos-showcase::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, rgba(14, 165, 233, 0.02) 1px, transparent 1px),
+        linear-gradient(rgba(14, 165, 233, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: grid-float 25s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes grid-float {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(40px, 40px); }
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-card {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(14, 165, 233, 0.15);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.5s var(--ease-spring);
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient-tertiary);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .video-card:hover::before {
+      opacity: 0.05;
+    }
+
+    .video-card:hover {
+      transform: translateY(-10px) rotateX(8deg) rotateY(4deg) scale(1.01);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--accent-tertiary);
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-player {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: all 0.4s var(--ease);
+      filter: brightness(1) contrast(1.1) saturate(1.1);
+    }
+
+    .video-card:hover .video-player {
+      transform: scale(1.02);
+      filter: brightness(1.05) contrast(1.15) saturate(1.15);
+    }
+
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.3s var(--ease);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .video-card:not(.auto-playing):hover .video-overlay {
+      opacity: 1;
+    }
+
+    .play-button {
+      width: 70px;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-spring);
+      animation: pulse-subtle 2s ease-in-out infinite;
+      box-shadow: 0 6px 24px rgba(14, 165, 233, 0.3);
+      pointer-events: all;
+    }
+
+    .play-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 32px rgba(14, 165, 233, 0.5);
+    }
+
+    .play-button svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--accent-primary);
+      margin-left: 3px;
+    }
+
+    @keyframes pulse-subtle {
+      0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 6px 24px rgba(14, 165, 233, 0.3);
+      }
+      50% { 
+        transform: scale(1.02);
+        box-shadow: 0 8px 32px rgba(14, 165, 233, 0.4);
+      }
+    }
+
+    .video-info {
+      padding: 1.5rem;
+      position: relative;
+      z-index: 2;
+      background: var(--bg-secondary);
+    }
+
+    .video-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      font-family: 'Orbitron', sans-serif;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .video-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .video-stats {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(14, 165, 233, 0.15);
+    }
+
+    .video-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .video-stat-icon {
+      width: 12px;
+      height: 12px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+    }
+
+    /* Auto-play indicator */
+    .auto-play-indicator {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(16, 185, 129, 0.9);
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      z-index: 3;
+      animation: live-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes live-pulse {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* Video Playing State */
+    .video-card.auto-playing .video-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .video-card.auto-playing .auto-play-indicator {
+      background: rgba(239, 68, 68, 0.9);
+    }
+
+    .video-card.auto-playing .auto-play-indicator::after {
+      content: ' LIVE';
+    }
+
+    /* Enhanced Controls */
+    .video-controls {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      display: flex;
+      gap: 0.4rem;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .video-card:hover .video-controls {
+      opacity: 1;
+    }
+
+    .control-btn {
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-spring);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .control-btn:hover {
+      background: white;
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .control-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--accent-primary);
+    }
+
+    /* Responsive Videos */
+    @media (max-width: 768px) {
+      .videos-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      .video-container {
+        height: 300px;
+      }
+      
+      .videos-showcase {
+        padding: 1.5rem 1rem;
+      }
+      
+      .video-info {
+        padding: 1rem;
+      }
+    }
+
+    /* Chassis Gallery with Enhanced Animations */
+    .chassis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .chassis-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.5s var(--ease-spring);
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .chassis-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient-secondary);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .chassis-card:hover::before {
+      opacity: 0.05;
+    }
+
+    .chassis-card:hover {
+      transform: translateY(-10px) rotateX(8deg) rotateY(3deg);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--accent-secondary);
+    }
+
+    .chassis-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .chassis-card:hover .chassis-image {
+      transform: scale(1.1);
+    }
+
+    .chassis-info {
+      padding: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chassis-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* About Section with Advanced Layout */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.4s var(--ease-spring);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-tertiary);
+      transform: scaleX(0);
+      transition: transform 0.5s var(--ease);
+    }
+
+    .about-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .about-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .skill-item {
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      color: var(--accent-tertiary);
+      transition: all 0.4s var(--ease-spring);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-tertiary);
+      transition: left 0.5s ease;
+      z-index: -1;
+    }
+
+    .skill-item:hover::before {
+      left: 0;
+    }
+
+    .skill-item:hover {
+      color: white;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.4s var(--ease-spring);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      transition: all 0.3s var(--ease);
+    }
+
+    .contact-item:hover {
+      transform: translateX(10px);
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-primary);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s var(--ease-spring);
+    }
+
+    .contact-item:hover .contact-icon {
+      transform: rotateY(180deg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-primary);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.3s var(--ease);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      background-size: 30px 30px;
+      animation: footer-grid 20s linear infinite;
+    }
+
+    @keyframes footer-grid {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(30px, 30px); }
+    }
+
+    .footer-text {
+      font-size: 1.125rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Scroll Animations */
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s var(--ease);
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-slide-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.8s var(--ease);
+    }
+
+    .animate-slide-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .animate-slide-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.8s var(--ease);
+    }
+
+    .animate-slide-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Advanced Content Protection System */
+    
+    /* Disable text selection on sensitive content */
+    .portfolio-project,
+    .service-card,
+    .floating-element,
+    .hero-content {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Re-enable selection for form inputs only */
+    input, textarea, [contenteditable="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    /* Disable image dragging */
+    img {
+      -webkit-user-drag: none;
+      -khtml-user-drag: none;
+      -moz-user-drag: none;
+      -o-user-drag: none;
+    }
+
+    /* Re-enable pointer events for interactive images */
+    .portfolio-project img,
+    .gallery-thumbnail img,
+    .chassis-image,
+    .floating-element img,
+    .hero-visual img,
+    .project-main-image,
+    .service-icon,
+    .floating-element,
+    .hero-content img,
+    .about-image,
+    .contact-image {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* Disable right-click context menu styling */
+    .no-context-menu {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    
+    /* Protection overlay for images */
+    .image-protection {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-protection::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: transparent;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Add dynamic watermark effect */
+    .watermarked-image {
+      position: relative;
+    }
+
+    .watermarked-image::after {
+      content: "محمي بحقوق الطبع والنشر";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      opacity: 0.1;
+      font-size: 24px;
+      font-weight: bold;
+      color: #000;
+      pointer-events: none;
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    /* Remove the low quality overlay for lightbox images */
+    .gallery-main-image img {
+      filter: none;
+      image-rendering: auto;
+    }
+
+    /* Advanced Content Protection System */
+    
+    /*
+    // Protection overlay for images
+    .image-protection {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-protection::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: transparent;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    // Add dynamic watermark effect
+    .watermarked-image {
+      position: relative;
+    }
+
+    .watermarked-image::after {
+      content: "محمي بحقوق الطبع والنشر";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      opacity: 0.1;
+      font-size: 24px;
+      font-weight: bold;
+      color: #000;
+      pointer-events: none;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    */
+
+    /* Remove the low quality overlay for lightbox images */
+    .gallery-main-image img {
+      filter: none;
+      image-rendering: auto;
+    }
+
+    /* Elegant Toast Notification */
+    .toast-notification {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+      z-index: 99999;
+      font-weight: 500;
+      font-size: 0.9rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.95);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(10px);
+      border-left: 4px solid var(--accent-primary);
+      max-width: 300px;
+      display: flex;
+      align-items: center;
+    }
+
+    .toast-notification.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-notification .toast-icon {
+      display: inline-block;
+      margin-right: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .toast-notification .toast-message {
+      display: inline-block;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Toast fade out animation */
+    .toast-notification.fade-out {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.95);
+      transition: all 0.3s ease;
+    }
+
+    /* Disable print styles */
+    @media print {
+      * {
+        display: none !important;
+      }
+      
+      body::before {
+        content: "هذا المحتوى محمي ولا يمكن طباعته";
+        display: block !important;
+        text-align: center;
+        font-size: 24px;
+        padding: 50px;
+        color: #ef4444;
+      }
+    }
+
+    /* Developer tools detection styles */
+    .dev-tools-warning {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.95);
+      color: white;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999999;
+      font-size: 1.5rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .dev-tools-warning h2 {
+      color: #ef4444;
+      margin-bottom: 1rem;
+    }
+
+    .dev-tools-warning p {
+      margin: 0.5rem 0;
+    }
+
+    .dev-tools-warning.active {
+      display: flex;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-container,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .nav-container {
+        padding: 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .section {
+        padding: 4rem 1rem;
+      }
+
+      .hero-visual {
+        height: 400px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Mobile Certification Adjustments */
+      .certification-cover {
+        width: 80%;
+        height: 100%;
+        top: -1rem;
+        right: -1rem;
+        opacity: 0.1;
+      }
+
+      .certification-badge {
+        top: 1rem;
+        right: 1rem;
+        padding: 0.75rem 1rem;
+        transform: rotate(3deg);
+      }
+
+      .certification-badge .cert-title {
+        font-size: 0.7rem;
+      }
+
+      .certification-badge .cert-value {
+        font-size: 1rem;
+      }
+
+      .protection-notification {
+        padding: 1rem 1.5rem;
+        margin: 1rem;
+        max-width: 90vw;
+      }
+
+      .protection-notification .message {
+        font-size: 1rem;
+      }
+
+      .protection-notification .submessage {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="blueprint-bg"></div>
+
+  <!-- Enhanced Navigation -->
+  <nav class="nav" id="navbar">
+    <div class="nav-container">
+      <div class="logo">Abdelrahman Okasha</div>
+      <ul class="nav-links">
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#chassis">Chassis</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <!-- Certification Cover Background -->
+      <div class="certification-cover"></div>
+      
+      <!-- Certification Badge -->
+      <div class="certification-badge">
+        <span class="cert-title">CERTIFIED EXPERT</span>
+        <span class="cert-value">CSWE</span>
+      </div>
+      
+      <div class="hero-content">
+        <div class="hero-badge">MECHANICAL DESIGN ENGINEER</div>
+        <h1 class="hero-title">
+          <span class="line1">MECHANICAL DESIGN ENGINEER</span>
+          <span class="line2" id="heroName">Abdelrahman Okasha</span>
+        </h1>
+        <p class="hero-subtitle">Elite engineering solutions in chassis architecture, FEA simulation, and advanced manufacturing. Leading innovation at Apex Racing Team EV with precision and excellence.</p>
+        <div class="hero-cta">
+          <a href="#portfolio" class="btn btn-primary">Explore Portfolio</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-element">
+          <div class="element-title">Projects Completed</div>
+          <div class="element-value">50+</div>
+        </div>
+        <div class="floating-element">
+          <div class="element-title">CSWE Certified</div>
+          <div class="element-value">1/129</div>
+        </div>
+        <div class="floating-element">
+          <div class="element-title">Years Experience</div>
+          <div class="element-value">5+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Portfolio Section -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">ENGINEERING EXCELLENCE</div>
+        <h2 class="section-title">Engineering Portfolio</h2>
+        <p class="section-description">Comprehensive showcase of advanced mechanical design projects and innovative engineering solutions</p>
+      </div>
+      
+      <!-- Portfolio Grid -->
+      <div class="engineering-portfolio-grid">
+        
+        <!-- Formula Student Chassis -->
+        <div class="portfolio-project animate-slide-left" data-project="formula-chassis">
+          <div class="project-image-container">
+            <img src="Photos/Formula Student Chassis/A.jpg" alt="Formula Student Chassis" class="project-main-image">
+            <div class="project-overlay">
+              <div class="project-icon">🏎️</div>
+              <h3 class="project-title">Formula Student Chassis</h3>
+              <p class="project-subtitle">Professional Renders Collection</p>
+              <div class="project-badge">4 Images</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVER Monaco -->
+        <div class="portfolio-project animate-on-scroll" data-project="ever">
+          <div class="project-image-container">
+            <img src="Photos/EVER/A.jpg" alt="EVER Monaco Project" class="project-main-image">
+            <div class="project-overlay">
+              <div class="project-icon">⚡</div>
+              <h3 class="project-title">EVER Monaco</h3>
+              <p class="project-subtitle">Electric Vehicle Platform</p>
+              <div class="project-badge">Single View</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shell Eco-Marathon -->
+        <div class="portfolio-project animate-slide-right" data-project="shell-eco">
+          <div class="project-image-container">
+            <img src="Photos/Shell Eco-Marathon Vehicle/A.jpg" alt="Shell Eco-Marathon Vehicle" class="project-main-image">
+            <div class="project-overlay">
+              <div class="project-icon">🌱</div>
+              <h3 class="project-title">Shell Eco-Marathon</h3>
+              <p class="project-subtitle">Ultra-Efficient Vehicle</p>
+              <div class="project-badge">Single View</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Engineering Achievements -->
+        <div class="portfolio-project animate-on-scroll" data-project="achievements">
+          <div class="project-image-container">
+            <img src="Photos/Achievements/A.jpg" alt="Engineering Achievements" class="project-main-image">
+            <div class="project-overlay">
+              <div class="project-icon">🏆</div>
+              <h3 class="project-title">Achievements</h3>
+              <p class="project-subtitle">Awards & Recognition</p>
+              <div class="project-badge">6 Images</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Helmet Design -->
+        <div class="portfolio-project animate-slide-left" data-project="helmet">
+          <div class="project-image-container">
+            <img src="Photos/Helemt/A.jpg" alt="Helmet Design" class="project-main-image">
+            <div class="project-overlay">
+              <div class="project-icon">🪖</div>
+              <h3 class="project-title">Helmet Design</h3>
+              <p class="project-subtitle">Safety & FEA Analysis</p>
+              <div class="project-badge">5 Images</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manufacturing & Prototyping -->
+        <div class="portfolio-project animate-slide-right" data-project="manufacturing">
+          <div class="project-image-container">
+            <img src="Photos/Manufacturing & Prototyping/1.jpg" alt="Manufacturing & Prototyping" class="project-main-image">
+            <div class="project-overlay">
+              <div class="project-icon">🔧</div>
+              <h3 class="project-title">Manufacturing</h3>
+              <p class="project-subtitle">Prototyping & Production</p>
+              <div class="project-badge">2 Images</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Gallery Modal -->
+  <div class="gallery-modal" id="galleryModal">
+    <div class="gallery-modal-content">
+      <div class="gallery-header">
+        <h3 class="gallery-title" id="galleryTitle">Project Gallery</h3>
+        <button class="gallery-close" id="galleryClose">&times;</button>
+      </div>
+      <div class="gallery-main">
+        <div class="gallery-main-image">
+          <img src="" alt="" id="galleryMainImage">
+          <button class="gallery-nav gallery-prev" id="galleryPrev">‹</button>
+          <button class="gallery-nav gallery-next" id="galleryNext">›</button>
+        </div>
+        <div class="gallery-counter">
+          <span id="galleryCounter">1 / 1</span>
+        </div>
+      </div>
+      <div class="gallery-thumbnails" id="galleryThumbnails">
+        <!-- Thumbnails will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Videos Section -->
+  <section class="section" id="videos">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">DYNAMIC SHOWCASE</div>
+        <h2 class="section-title">Engineering in Motion</h2>
+        <p class="section-description">Experience the power of mechanical design through dynamic video presentations</p>
+      </div>
+      <div class="videos-showcase animate-on-scroll">
+        <div class="videos-grid">
+          <div class="video-card animate-slide-left">
+            <div class="auto-play-indicator">AUTO-PLAY</div>
+            <div class="video-container">
+              <video class="video-player" muted loop preload="metadata">
+                <source src="Videos/A.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="video-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </div>
+              </div>
+              <div class="video-controls">
+                <button class="control-btn" data-action="play">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </button>
+                <button class="control-btn" data-action="mute">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title">Advanced CAD Modeling</h3>
+              <p class="video-description">Parametric design workflow and advanced surfacing techniques for complex mechanical components</p>
+              <div class="video-stats">
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>SolidWorks</span>
+                </div>
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>Parametric</span>
+                </div>
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>Surfacing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card animate-slide-right">
+            <div class="auto-play-indicator">AUTO-PLAY</div>
+            <div class="video-container">
+              <video class="video-player" muted loop preload="metadata">
+                <source src="Videos/B.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="video-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </div>
+              </div>
+              <div class="video-controls">
+                <button class="control-btn" data-action="play">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </button>
+                <button class="control-btn" data-action="mute">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title">FEA Simulation Analysis</h3>
+              <p class="video-description">Structural analysis and optimization processes using advanced finite element methods</p>
+              <div class="video-stats">
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>ANSYS</span>
+                </div>
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>FEA</span>
+                </div>
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>Optimization</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card animate-slide-left">
+            <div class="auto-play-indicator">AUTO-PLAY</div>
+            <div class="video-container">
+              <video class="video-player" muted loop preload="metadata">
+                <source src="Videos/C.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="video-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </div>
+              </div>
+              <div class="video-controls">
+                <button class="control-btn" data-action="play">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </button>
+                <button class="control-btn" data-action="mute">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title">Manufacturing Process</h3>
+              <p class="video-description">From design to production - complete workflow including DFM and quality control</p>
+              <div class="video-stats">
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>DFM</span>
+                </div>
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>Weldments</span>
+                </div>
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>Quality</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card animate-slide-right">
+            <div class="auto-play-indicator">AUTO-PLAY</div>
+            <div class="video-container">
+              <video class="video-player" muted loop preload="metadata">
+                <source src="Videos/D.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="video-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </div>
+              </div>
+              <div class="video-controls">
+                <button class="control-btn" data-action="play">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </button>
+                <button class="control-btn" data-action="mute">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title">Assembly & Testing</h3>
+              <p class="video-description">Final assembly and performance validation with comprehensive testing protocols</p>
+              <div class="video-stats">
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>Assembly</span>
+                </div>
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>Testing</span>
+                </div>
+                <div class="video-stat">
+                  <div class="video-stat-icon"></div>
+                  <span>Validation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chassis Gallery -->
+  <section class="section" id="chassis">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">ENGINEERING SHOWCASE</div>
+        <h2 class="section-title">Chassis Gallery</h2>
+        <p class="section-description">A collection of high-performance chassis designs and structural innovations</p>
+      </div>
+      <div class="chassis-grid" id="chassisGrid">
+        <!-- Chassis items will be populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">EXPERTISE</div>
+        <h2 class="section-title">About Me</h2>
+        <p class="section-description">Passionate about pushing the boundaries of mechanical engineering excellence</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card animate-slide-left">
+          <h3 class="about-title">Professional Background</h3>
+          <p class="about-text">
+            Mechanical & Mechatronics Design Engineer with extensive experience in high-performance vehicle structures. 
+            Currently serving as Head of Chassis, Body & Ergonomics at Apex Racing Team EV, leading innovative design 
+            solutions for competitive racing applications.
+          </p>
+          <p class="about-text">
+            <strong>Certified SolidWorks Expert (CSWE)</strong> - one of only 129 professionals in Egypt to achieve this prestigious certification. 
+            Experienced across concept development, CAD modeling, FEA/CFD analysis, prototyping, and race-ready manufacturing.
+          </p>
+        </div>
+        <div class="about-card animate-slide-right">
+          <h3 class="about-title">Core Competencies</h3>
+          <div class="skills-grid">
+            <div class="skill-item">SolidWorks</div>
+            <div class="skill-item">ANSYS FEA</div>
+            <div class="skill-item">Fusion 360</div>
+            <div class="skill-item">Siemens NX</div>
+            <div class="skill-item">Creo</div>
+            <div class="skill-item">KeyShot</div>
+            <div class="skill-item">CFD Analysis</div>
+            <div class="skill-item">Manufacturing</div>
+            <div class="skill-item">Prototyping</div>
+            <div class="skill-item">Weldments</div>
+            <div class="skill-item">Sheet Metal</div>
+            <div class="skill-item">Composites</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">GET IN TOUCH</div>
+        <h2 class="section-title">Contact</h2>
+        <p class="section-description">Ready to collaborate on your next engineering project</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card animate-slide-left">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <p>abdelrahman.okasha@example.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💼</div>
+            <div>
+              <h4>LinkedIn</h4>
+              <p>Connect with me professionally</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📄</div>
+            <div>
+              <h4>Portfolio Files</h4>
+              <p>High-res CAD/FEA files available under NDA</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-card animate-slide-right" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" name="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" name="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input form-textarea" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">© 2025 Abdelrahman Okasha — Premium Engineering Portfolio</p>
+    </div>
+  </footer>
+
+  <script>
+    // Chassis data
+    const chassisData = [
+      { src: 'shell eco marathon chassis 2023.png', title: 'Shell Eco-Marathon Chassis 2023' },
+      { src: 'shell eco marathon chassis 2025.png', title: 'Shell Eco-Marathon Chassis 2025' },
+      { src: 'Global chassis.png', title: 'Global Chassis Design' },
+      { src: 'Ever Chassis.png', title: 'EVER Chassis' },
+      { src: 'Formula Student chassis.png', title: 'Formula Student Chassis' }
+    ];
+
+    // Animate hero title
+    function animateHeroTitle() {
+      const heroName = document.getElementById('heroName');
+      if (!heroName) return;
+      
+      const text = heroName.textContent;
+      heroName.textContent = '';
+      
+      text.split('').forEach((char, index) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.style.animationDelay = `${0.6 + index * 0.05}s`;
+        heroName.appendChild(span);
+      });
+    }
+
+    // Populate chassis gallery
+    function populateChassisGallery() {
+      const grid = document.getElementById('chassisGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = chassisData.map((chassis, index) => `
+        <div class="chassis-card animate-on-scroll" style="animation-delay: ${index * 0.1}s">
+          <img src="${chassis.src}" alt="${chassis.title}" class="chassis-image">
+          <div class="chassis-info">
+            <h3 class="chassis-title">${chassis.title}</h3>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Enhanced scroll animations
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { 
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      document.querySelectorAll('.animate-on-scroll, .animate-slide-left, .animate-slide-right').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // Make all animated elements visible immediately (for testing)
+    function showAllAnimatedElements() {
+      document.querySelectorAll('.animate-on-scroll, .animate-slide-left, .animate-slide-right').forEach(el => {
+        el.classList.add('visible');
+      });
+    }
+
+    // Enhanced navbar scroll effect
+    function initNavbarEffects() {
+      const navbar = document.getElementById('navbar');
+      let lastScrollY = window.scrollY;
+
+      window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        
+        if (currentScrollY > 100) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+
+        if (currentScrollY > lastScrollY && currentScrollY > 200) {
+          navbar.style.transform = 'translateY(-100%)';
+        } else {
+          navbar.style.transform = 'translateY(0)';
+        }
+
+        lastScrollY = currentScrollY;
+      });
+    }
+
+    // Handle form submission
+    function handleSubmit(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      const name = formData.get('name');
+      const email = formData.get('email');
+      const message = formData.get('message');
+      
+      const subject = encodeURIComponent('Portfolio Inquiry from ' + name);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:abdelrahman.okasha@example.com?subject=${subject}&body=${body}`;
+    }
+
+    // Smooth scrolling for navigation links
+    function initSmoothScrolling() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    }
+
+    // Add mouse parallax effect
+    function initMouseParallax() {
+      document.addEventListener('mousemove', (e) => {
+        const mouseX = e.clientX / window.innerWidth;
+        const mouseY = e.clientY / window.innerHeight;
+        
+        document.querySelectorAll('.floating-element').forEach((element, index) => {
+          const speed = (index + 1) * 0.5;
+          const x = (mouseX - 0.5) * speed;
+          const y = (mouseY - 0.5) * speed;
+          
+          element.style.transform += ` translate(${x}px, ${y}px)`;
+        });
+      });
+    }
+
+    // Enhanced Video functionality with auto-play
+    function initVideoControls() {
+      const videoCards = document.querySelectorAll('.video-card');
+      
+      videoCards.forEach((card, index) => {
+        const video = card.querySelector('.video-player');
+        const overlay = card.querySelector('.video-overlay');
+        const playButton = card.querySelector('.play-button');
+        const indicator = card.querySelector('.auto-play-indicator');
+        
+        // Set video properties for better performance
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        
+        // Auto-start videos when they come into view
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              // Start auto-playing after a small delay
+              setTimeout(() => {
+                if (!card.classList.contains('manual-control')) {
+                  video.play().then(() => {
+                    card.classList.add('auto-playing');
+                  }).catch(e => {
+                    console.log('Auto-play prevented for video', index + 1);
+                  });
+                }
+              }, index * 500); // Stagger the start times
+            } else {
+              // Pause when out of view to save resources
+              if (card.classList.contains('auto-playing') && !card.classList.contains('manual-control')) {
+                video.pause();
+                card.classList.remove('auto-playing');
+              }
+            }
+          });
+        }, {
+          threshold: 0.3,
+          rootMargin: '50px'
+        });
+        
+        videoObserver.observe(card);
+        
+        // Enhanced hover effects
+        card.addEventListener('mouseenter', () => {
+          if (!card.classList.contains('manual-control')) {
+            video.play().then(() => {
+              card.classList.add('auto-playing');
+            }).catch(e => console.log('Hover play prevented'));
+          }
+        });
+        
+        card.addEventListener('mouseleave', () => {
+          if (!card.classList.contains('manual-control')) {
+            // Don't pause immediately, let it continue playing
+            // video.pause();
+          }
+        });
+        
+        // Manual control via play button
+        playButton.addEventListener('click', (e) => {
+          e.stopPropagation();
+          card.classList.add('manual-control');
+          
+          if (video.paused) {
+            // Pause all other videos
+            videoCards.forEach(otherCard => {
+              const otherVideo = otherCard.querySelector('.video-player');
+              if (otherVideo !== video) {
+                otherVideo.pause();
+                otherCard.classList.remove('auto-playing', 'manual-control');
+              }
+            });
+            
+            video.play().then(() => {
+              card.classList.add('auto-playing');
+            });
+          } else {
+            video.pause();
+            card.classList.remove('auto-playing');
+          }
+        });
+        
+        // Handle video end - restart automatically
+        video.addEventListener('ended', () => {
+          if (!card.classList.contains('manual-control')) {
+            video.currentTime = 0;
+            video.play().catch(e => console.log('Restart prevented'));
+          } else {
+            card.classList.remove('auto-playing', 'manual-control');
+            video.currentTime = 0;
+          }
+        });
+        
+        // Loading states
+        video.addEventListener('loadstart', () => {
+          card.classList.add('loading');
+        });
+        
+        video.addEventListener('canplay', () => {
+          card.classList.remove('loading');
+        });
+        
+        // Update indicator based on play state
+        video.addEventListener('play', () => {
+          indicator.textContent = 'PLAYING';
+          indicator.style.background = 'rgba(239, 68, 68, 0.9)';
+        });
+        
+        video.addEventListener('pause', () => {
+          indicator.textContent = 'AUTO-PLAY';
+          indicator.style.background = 'rgba(16, 185, 129, 0.9)';
+        });
+        
+        // Error handling
+        video.addEventListener('error', (e) => {
+          console.log('Video error:', e);
+          indicator.textContent = 'ERROR';
+          indicator.style.background = 'rgba(239, 68, 68, 0.9)';
+        });
+      });
+    }
+
+    // Auto-start videos when page loads
+    function autoStartVideos() {
+      setTimeout(() => {
+        const videoCards = document.querySelectorAll('.video-card');
+        videoCards.forEach((card, index) => {
+          const video = card.querySelector('.video-player');
+          if (video && !card.classList.contains('manual-control')) {
+            setTimeout(() => {
+              video.play().then(() => {
+                card.classList.add('auto-playing');
+              }).catch(e => {
+                console.log('Initial auto-play prevented for video', index + 1);
+              });
+            }, index * 800); // Stagger start times
+          }
+        });
+      }, 2000); // Wait 2 seconds after page load
+    }
+
+    // Portfolio Gallery System
+    const portfolioData = {
+      'formula-chassis': {
+        title: 'Formula Student Chassis',
+        images: [
+          'Photos/Formula Student Chassis/A.jpg',
+          'Photos/Formula Student Chassis/B.jpg',
+          'Photos/Formula Student Chassis/C.jpg',
+          'Photos/Formula Student Chassis/D.jpg'
+        ]
+      },
+      'ever': {
+        title: 'EVER Monaco',
+        images: [
+          'Photos/EVER/A.jpg'
+        ],
+        singleImage: true
+      },
+      'shell-eco': {
+        title: 'Shell Eco-Marathon',
+        images: [
+          'Photos/Shell Eco-Marathon Vehicle/A.jpg'
+        ],
+        singleImage: true
+      },
+      'achievements': {
+        title: 'Engineering Achievements',
+        images: [
+          'Photos/Achievements/A.jpg',
+          'Photos/Achievements/A-1.jpg',
+          'Photos/Achievements/B.jpg',
+          'Photos/Achievements/C.jpg',
+          'Photos/Achievements/D.jpeg',
+          'Photos/Achievements/E.jpg'
+        ]
+      },
+      'helmet': {
+        title: 'Helmet Design & FEA Analysis',
+        images: [
+          'Photos/Helemt/A.jpg',
+          'Photos/Helemt/B.jpg',
+          'Photos/Helemt/C.jpg',
+          'Photos/Helemt/D.jpg',
+          'Photos/Helemt/FEA-Helmet.jpg'
+        ]
+      },
+      'manufacturing': {
+        title: 'Manufacturing & Prototyping',
+        images: [
+          'Photos/Manufacturing & Prototyping/1.jpg',
+          'Photos/Manufacturing & Prototyping/2.jpg'
+        ]
+      }
+    };
+
+    // Gallery Modal Functions
+    let currentGallery = [];
+    let currentImageIndex = 0;
+
+    function openGallery(projectKey) {
+      const project = portfolioData[projectKey];
+      if (!project) return;
+
+      // For single image projects, don't open gallery
+      if (project.singleImage) {
+        return;
+      }
+
+      currentGallery = project.images;
+      currentImageIndex = 0;
+
+      const modal = document.getElementById('galleryModal');
+      const title = document.getElementById('galleryTitle');
+      const mainImage = document.getElementById('galleryMainImage');
+      const counter = document.getElementById('galleryCounter');
+      const thumbnails = document.getElementById('galleryThumbnails');
+
+      title.textContent = project.title;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      updateGalleryImage();
+      createThumbnails();
+    }
+
+    function closeGallery() {
+      try {
+        const modal = document.getElementById('galleryModal');
+        if (modal) modal.classList.remove('active');
+        document.body.style.overflow = '';
+      } catch (error) {
+        console.error('Error closing gallery:', error);
+      }
+    }
+
+    function updateGalleryImage() {
+      const mainImage = document.getElementById('galleryMainImage');
+      const counter = document.getElementById('galleryCounter');
+      
+      if (currentGallery.length > 0) {
+        mainImage.src = currentGallery[currentImageIndex];
+        mainImage.alt = `Image ${currentImageIndex + 1} of ${currentGallery.length}`;
+        counter.textContent = `${currentImageIndex + 1} of ${currentGallery.length}`;
+      }
+    }
+
+    function createThumbnails() {
+      const thumbnails = document.getElementById('galleryThumbnails');
+      thumbnails.innerHTML = '';
+      
+      currentGallery.forEach((image, index) => {
+        const thumbnail = document.createElement('div');
+        thumbnail.className = 'gallery-thumbnail';
+        thumbnail.innerHTML = `<img src="${image}" alt="Thumbnail ${index + 1}" loading="lazy">`;
+        thumbnail.addEventListener('click', () => {
+          currentImageIndex = index;
+          updateGalleryImage();
+        });
+        thumbnails.appendChild(thumbnail);
+      });
+    }
+
+    function nextImage() {
+      try {
+        if (currentGallery.length > 0) {
+          currentImageIndex = (currentImageIndex + 1) % currentGallery.length;
+          updateGalleryImage();
+        }
+      } catch (error) {
+        console.error('Error going to next image:', error);
+      }
+    }
+
+    function prevImage() {
+      try {
+        if (currentGallery.length > 0) {
+          currentImageIndex = (currentImageIndex - 1 + currentGallery.length) % currentGallery.length;
+          updateGalleryImage();
+        }
+      } catch (error) {
+        console.error('Error going to previous image:', error);
+      }
+    }
+
+    // Initialize Portfolio Gallery Events
+    function initPortfolioGallery() {
+      // Project click handlers
+      document.querySelectorAll('.portfolio-project').forEach(project => {
+        project.addEventListener('click', () => {
+          const projectKey = project.dataset.project;
+          openGallery(projectKey);
+        });
+      });
+
+      // Gallery controls
+      document.getElementById('galleryClose').addEventListener('click', closeGallery);
+      document.getElementById('galleryNext').addEventListener('click', nextImage);
+      document.getElementById('galleryPrev').addEventListener('click', prevImage);
+
+      // Close gallery when clicking outside
+      document.getElementById('galleryModal').addEventListener('click', (e) => {
+        if (e.target.id === 'galleryModal') {
+          closeGallery();
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        const gallery = document.getElementById('galleryModal');
+        if (gallery && gallery.classList.contains('active')) {
+          if (e.key === 'ArrowRight') {
+            nextImage();
+          } else if (e.key === 'ArrowLeft') {
+            prevImage();
+          } else if (e.key === 'Escape') {
+            closeGallery();
+          }
+        }
+      });
+    }
+
+    // Initialize everything when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        // Then initialize other features
+        try {
+          animateHeroTitle();
+        } catch (error) {
+          console.error('Error in animateHeroTitle:', error);
+        }
+        
+        try {
+          populateChassisGallery();
+        } catch (error) {
+          console.error('Error in populateChassisGallery:', error);
+        }
+        
+        try {
+          initScrollAnimations();
+        } catch (error) {
+          console.error('Error in initScrollAnimations:', error);
+        }
+        
+        try {
+          showAllAnimatedElements();
+        } catch (error) {
+          console.error('Error in showAllAnimatedElements:', error);
+        }
+        
+        try {
+          initNavbarEffects();
+        } catch (error) {
+          console.error('Error in initNavbarEffects:', error);
+        }
+        
+        try {
+          initSmoothScrolling();
+        } catch (error) {
+          console.error('Error in initSmoothScrolling:', error);
+        }
+        
+        try {
+          initMouseParallax();
+        } catch (error) {
+          console.error('Error in initMouseParallax:', error);
+        }
+        
+        try {
+          initVideoControls();
+        } catch (error) {
+          console.error('Error in initVideoControls:', error);
+        }
+        
+        try {
+          initPortfolioGallery();
+        } catch (error) {
+          console.error('Error in initPortfolioGallery:', error);
+        }
+        
+        try {
+          autoStartVideos();
+        } catch (error) {
+          console.error('Error in autoStartVideos:', error);
+        }
+      } catch (error) {
+        console.error('Error during DOM content loaded:', error);
+      }
+    });
+
+    // Add loading animation
+    window.addEventListener('load', function() {
+      try {
+        // Remove the opacity change that was hiding content
+        // This was part of the content protection but was hiding everything
+        document.body.style.opacity = '1';
+      } catch (error) {
+        console.error('Error during window load:', error);
+      }
+    });
+  </script>
+</body>
+</html>
